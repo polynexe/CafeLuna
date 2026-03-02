@@ -1,24 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import {BrowserRouter as Router, Route, Routes} from 'react-router-dom';
+
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+    <Header />
+    <main className="py-3">
+      <Routes>
+        <Route path='/' element={<h1>Home</h1>} />
+        <Route path='/cart' element={<h1>Cart</h1>} />
+        <Route path='/user' element={<h1>User</h1>} />
+        <Route path='/addproduct' element={<h1>Add Product</h1>} />
+        <Route path='/productlist' element={<h1>Product List</h1>} />
+      </Routes>
+    </main>
+    <Footer />
+    </Router>
   );
 }
 
